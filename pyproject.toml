@@ -1,0 +1,40 @@
+[project]
+name = "rag-based-qna-engine"
+version = "0.1.0"
+description = "RAG Q&A app over PDFs (Philippine history): chunk, embed, FAISS, LLM."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain>=0.3.0",
+    "langchain-classic>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-ollama>=0.2.0",
+    "langchain-core>=0.3.0",
+    "langchain-text-splitters>=0.3.0",
+    "sentence-transformers>=2.2.0",
+    "pymupdf>=1.23.0",
+    "faiss-cpu>=1.7.4",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "pytest>=7.0.0",
+    "pytest-mock>=3.10.0",
+    "pytest-cov>=4.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["src/run.py"]
+
+[tool.coverage.report]
+exclude_lines = ["if __name__ == .__main__.:", "def main\\(\\)"]
+show_missing = true
+
+[tool.uv]
+dev-dependencies = []
